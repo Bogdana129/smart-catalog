@@ -83,6 +83,10 @@ export default function Catalog() {
         </label>
       </div>
 
+      <p className="mb-4 text-sm text-zinc-600">
+        Знайдено товарів: {filteredProducts.length}
+      </p>
+
       {filteredProducts.length === 0 ? (
         <p className="py-16 text-center text-zinc-500">Товарів не знайдено</p>
       ) : (
