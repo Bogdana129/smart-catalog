@@ -2,6 +2,7 @@ export type Product = {
   id: number;
   name: string;
   price: number;
+  oldPrice?: number;
   category: string;
   inStock: boolean;
 };
@@ -11,6 +12,7 @@ export const products: Product[] = [
     id: 1,
     name: "Apple iPhone 15",
     price: 38999,
+    oldPrice: 42999,
     category: "Смартфони",
     inStock: true,
   },
@@ -39,6 +41,7 @@ export const products: Product[] = [
     id: 5,
     name: "Apple AirPods Pro (2-го покоління)",
     price: 10999,
+    oldPrice: 12999,
     category: "Навушники",
     inStock: true,
   },
