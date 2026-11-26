@@ -8,14 +8,18 @@ import {
 import ProductCard from "@/components/ProductCard";
 
 const ALL_CATEGORIES = "Усі категорії";
+const SORT_DEFAULT = "За замовчуванням";
+const SORT_PRICE_ASC = "Від дешевих до дорогих";
+const SORT_PRICE_DESC = "Від дорогих до дешевих";
 
 export default function Catalog() {
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState(ALL_CATEGORIES);
+  const [sort, setSort] = useState(SORT_DEFAULT);
 
   const filteredProducts = useMemo(() => {
     const query = search.trim().toLowerCase();
-    return products.filter((product) => {
+    const filtered = products.filter((product) => {
       const matchesSearch =
         query === "" ||
         product.name.toLowerCase().includes(query);
@@ -23,7 +27,19 @@ export default function Catalog() {
         category === ALL_CATEGORIES || product.category === category;
       return matchesSearch && matchesCategory;
     });
-  }, [search, category]);
+
+    if (sort === SORT_DEFAULT) {
+      return filtered;
+    }
+
+    const sorted = [...filtered];
+    if (sort === SORT_PRICE_ASC) {
+      sorted.sort((a, b) => a.price - b.price);
+    } else if (sort === SORT_PRICE_DESC) {
+      sorted.sort((a, b) => b.price - a.price);
+    }
+    return sorted;
+  }, [search, category, sort]);
 
   return (
     <div className="w-full">
@@ -51,6 +67,18 @@ export default function Catalog() {
                 {cat}
               </option>
             ))}
+          </select>
+        </label>
+        <label className="flex flex-col gap-1.5 sm:w-56">
+          <span className="text-sm text-zinc-600">Сортування</span>
+          <select
+            value={sort}
+            onChange={(e) => setSort(e.target.value)}
+            className="w-full rounded-lg border border-zinc-200 bg-white px-4 py-2.5 text-zinc-900 outline-none focus:border-zinc-400 focus:ring-1 focus:ring-zinc-300"
+          >
+            <option value={SORT_DEFAULT}>{SORT_DEFAULT}</option>
+            <option value={SORT_PRICE_ASC}>{SORT_PRICE_ASC}</option>
+            <option value={SORT_PRICE_DESC}>{SORT_PRICE_DESC}</option>
           </select>
         </label>
       </div>
