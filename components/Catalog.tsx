@@ -17,6 +17,12 @@ export default function Catalog() {
   const [category, setCategory] = useState(ALL_CATEGORIES);
   const [sort, setSort] = useState(SORT_DEFAULT);
 
+  function resetFilters() {
+    setSearch("");
+    setCategory(ALL_CATEGORIES);
+    setSort(SORT_DEFAULT);
+  }
+
   const filteredProducts = useMemo(() => {
     const query = search.trim().toLowerCase();
     const filtered = products.filter((product) => {
@@ -43,7 +49,7 @@ export default function Catalog() {
 
   return (
     <div className="w-full">
-      <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center">
+      <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end">
         <label className="flex flex-1 flex-col gap-1.5">
           <span className="text-sm text-zinc-600">Пошук</span>
           <input
@@ -81,6 +87,13 @@ export default function Catalog() {
             <option value={SORT_PRICE_DESC}>{SORT_PRICE_DESC}</option>
           </select>
         </label>
+        <button
+          type="button"
+          onClick={resetFilters}
+          className="shrink-0 rounded-lg border border-zinc-200 bg-white px-4 py-2.5 text-sm font-medium text-zinc-800 transition-colors hover:border-zinc-300 hover:bg-zinc-50"
+        >
+          Скинути фільтри
+        </button>
       </div>
 
       <p className="mb-4 text-sm text-zinc-600">
